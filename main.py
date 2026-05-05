@@ -35,6 +35,11 @@ def set_title(text):
 def draw_title(title_surface, title_rect):
     screen.blit(title_surface, title_rect)
 
+def draw_corner_images(image, image_width, image_height, image_corner_margin):
+    screen.blit(image, (image_corner_margin, image_corner_margin))
+    screen.blit(image, (WIDTH - image_width - image_corner_margin, image_corner_margin))
+    screen.blit(image, (WIDTH - image_width - image_corner_margin, HEIGHT - image_height - image_corner_margin))
+    screen.blit(image, (image_corner_margin, HEIGHT - image_height - image_corner_margin))
 
 screen, clock = init_pygame()
 title_surface, title_rect = set_title("FEVER - NO!SE")
@@ -69,10 +74,7 @@ while running:
         grey_intensity = math.cos(beats * TWO_PI) * 100
         screen.fill((grey_intensity,grey_intensity,grey_intensity))
         pygame.draw.rect(screen, (50, 50, 50), (rect_margin, rect_margin, WIDTH - rect_margin * 2, HEIGHT - rect_margin * 2))
-        screen.blit(image, (image_corner_margin, image_corner_margin))
-        screen.blit(image, (WIDTH - image_width - image_corner_margin, image_corner_margin))
-        screen.blit(image, (WIDTH - image_width - image_corner_margin, HEIGHT - image_height - image_corner_margin))
-        screen.blit(image, (image_corner_margin, HEIGHT - image_height - image_corner_margin))
+        draw_corner_images(image, image_width, image_height, image_corner_margin)
 
     for i in range(1, circles_depth):
         pygame.draw.circle(screen, circle_color if i%2 == 1 else (0,0,0), (WIDTH/2, HEIGHT/2), circle_radius/i)
