@@ -10,7 +10,7 @@ TWO_PI = math.pi * 2
 def init_pygame():
     pygame.init()
     pygame.mixer.init()
-    pygame.mixer.music.load("music.mp3")
+    pygame.mixer.music.load("assets/music/music.mp3")
     pygame.mixer.music.play(loops=-1)
     pygame.display.set_caption("Music Animation Tool")
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -25,7 +25,7 @@ def draw_logs(beats, trigger):
     screen.blit(text_surface_trigger, (10, 40))
 
 def set_title(text):
-    title_font = pygame.font.Font("TitilliumWeb-Bold.ttf", 96)
+    title_font = pygame.font.Font("assets/fonts/TitilliumWeb-Bold.ttf", 96)
     title_surface = title_font.render(text, True, "white")
     title_rect = title_surface.get_rect(center = (WIDTH/2, HEIGHT/2))
 
@@ -55,7 +55,7 @@ image_corner_margin = 20
 
 log_font = pygame.font.Font(None, 24)
 
-image = pygame.image.load("image.png").convert()
+image = pygame.image.load("assets/images/image.png").convert()
 image = pygame.transform.scale(image, (image_width, image_height))
 
 while running:
